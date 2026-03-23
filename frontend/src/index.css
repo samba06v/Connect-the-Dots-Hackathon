@@ -1,0 +1,101 @@
+/* ── Reset & Variables ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* HSL Tailored Colors */
+  --bg-h: 220;
+  --bg-s: 15%;
+  --bg-l: 4%;
+  --bg: hsl(var(--bg-h), var(--bg-s), var(--bg-l));
+  
+  --surface-h: 220;
+  --surface-s: 12%;
+  --surface-l: 8%;
+  --surface: hsl(var(--surface-h), var(--surface-s), var(--surface-l));
+  --surface-glass: hsla(var(--surface-h), var(--surface-s), var(--surface-l), 0.7);
+  
+  --surface2: hsl(var(--surface-h), var(--surface-s), 12%);
+  --border: hsl(var(--surface-h), var(--surface-s), 16%);
+  --border2: hsl(var(--surface-h), var(--surface-s), 24%);
+  
+  /* Primary Accent: Electric Lime-ish */
+  --accent-h: 68;
+  --accent-s: 100%;
+  --accent-l: 62%;
+  --accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --accent-glow: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.3);
+  
+  /* Secondary Accent: Coral/Flame */
+  --accent2-h: 12;
+  --accent2-s: 100%;
+  --accent2-l: 60%;
+  --accent2: hsl(var(--accent2-h), var(--accent2-s), var(--accent2-l));
+  
+  --text: hsl(0, 0%, 96%);
+  --text-dim: hsl(0, 0%, 75%);
+  --text-muted: hsl(0, 0%, 45%);
+  
+  --font-head: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --radius: 12px;
+  --radius-sm: 6px;
+  --transition: 240ms cubic-bezier(0.23, 1, 0.32, 1);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+html { 
+  font-size: 16px; 
+  scroll-behavior: smooth; 
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-head);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background-image: 
+    radial-gradient(circle at 0% 0%, hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, hsla(var(--accent2-h), var(--accent2-s), var(--accent2-l), 0.05) 0%, transparent 50%);
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { 
+  background: var(--border2); 
+  border-radius: 20px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Noise overlay ─────────────────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Utility ───────────────────────────────────────────────────────────── */
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+.glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--border);
+}
+.text-gradient {
+  background: linear-gradient(135deg, var(--text) 30%, var(--text-dim) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

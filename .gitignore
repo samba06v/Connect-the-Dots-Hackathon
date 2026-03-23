@@ -1,0 +1,27 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+package-lock.json
+
+# Build outputs
+dist/
+build/
+.cache/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE / System
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Project specific mocks/storage (ignore for repo)
+backend/mock_storage/
+backend/mock_db.json
+
+# Docker
+docker-compose.override.yml
