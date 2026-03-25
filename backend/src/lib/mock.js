@@ -48,13 +48,20 @@ const MetadataMock = {
     return newRecord;
   },
 
-  async find() {
-    if (!fs.existsSync(MOCK_DB)) return [];
-    try {
-      return JSON.parse(fs.readFileSync(MOCK_DB, "utf-8"));
-    } catch {
-      return [];
-    }
+  find() {
+    const fetch = async () => {
+      if (!fs.existsSync(MOCK_DB)) return [];
+      try {
+        return JSON.parse(fs.readFileSync(MOCK_DB, "utf-8"));
+      } catch {
+        return [];
+      }
+    };
+    
+    // Create a promise and attach .sort() to it to mimic Mongoose Query
+    const promise = fetch();
+    promise.sort = function() { return this; };
+    return promise;
   }
 };
 
